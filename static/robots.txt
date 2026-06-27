@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://kavourphysio.com/sitemap.xml
+
+# AI / LLM crawl guide (curated site summary for agents)
+# https://kavourphysio.com/llms.txt
+# https://kavourphysio.com/llms-full.txt

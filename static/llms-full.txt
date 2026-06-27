@@ -1,0 +1,125 @@
+# Kavour Physiotherapy — Full site guide for AI agents
+
+> Εργαστήριο Φυσικοθεραπείας Kavour — modern physiotherapy and rehabilitation lab in Patisia, Athens. Greek-primary bilingual website. EOPYY contracted. Established 1987.
+
+---
+
+## Business identity
+
+- **Name:** Kavour Physiotherapy (Kavour Physio)
+- **Greek name:** Εργαστήριο Φυσικοθεραπείας Kavour
+- **Type:** Physiotherapy clinic / rehabilitation lab (240m²)
+- **Founded:** 1987 by Theodoros Kavour; modern lab at Galatsiou 3 opened 2019 by Dimitris Kavour
+- **Languages:** Greek (default), English (client-side toggle — same URLs)
+- **Insurance:** Contracted with EOPYY (ΕΟΠΥΥ)
+- **Google rating:** 5.0 (617+ reviews)
+
+## Contact
+
+| | |
+|---|---|
+| Address | Γαλατσίου 3 (3ος όροφος), 11141 Πατήσια, Αθήνα |
+| English address | Galatsiou 3 (3rd floor), 11141 Patisia, Athens |
+| Phone | 210 2285955 / +30 210 2285955 |
+| Email | hello@kavourphysio.com |
+| Website | https://kavourphysio.com |
+| Map | https://www.google.com/maps/place/Kavour+Physio/@38.0158524,23.7334678,17z |
+| Coordinates | 38.0158524, 23.7360427 |
+
+## Opening hours
+
+- Monday–Friday: 09:00–21:00
+- Saturday: Closed
+- Sunday: Closed
+
+## Social media
+
+- Facebook: https://www.facebook.com/kavourphysio/
+- Instagram: https://www.instagram.com/kavour.physio/
+
+---
+
+## Site structure
+
+| Page | URL | Summary |
+|------|-----|---------|
+| Home | https://kavourphysio.com/ | Hero, services overview, philosophy, lab features, approach steps, Google reviews, CTA |
+| About | https://kavourphysio.com/about | Purpose, history timeline (1987–today), care principles |
+| Approach | https://kavourphysio.com/approach | Four stages: assess → treat → strengthen → prevent |
+| Contact | https://kavourphysio.com/contact | Form, address, hours, Google Maps embed |
+| Services | https://kavourphysio.com/services | All six services listed |
+
+---
+
+## Services (detailed)
+
+### 1. Physiotherapy Assessment
+**URL:** https://kavourphysio.com/services/physiotherapy-assessment  
+**Greek:** Φυσικοθεραπευτική Αξιολόγηση  
+Methodical collection of symptoms and clinical findings. First step of every recovery plan. Duration: 45–60 min.
+
+### 2. Therapeutic Exercise
+**URL:** https://kavourphysio.com/services/therapeutic-exercise  
+**Greek:** Θεραπευτική Άσκηση  
+Structured exercise for circulation, strength, joint stability, pain reduction, balance. Individual or groups of 3–4.
+
+### 3. Clinical Pilates
+**URL:** https://kavourphysio.com/services/clinical-pilates  
+Supervised daily groups of 3–4. Strengthening, mobility, breathing, posture, stress relief. Rehabilitation and prevention.
+
+### 4. Tecar & Shockwave
+**URL:** https://kavourphysio.com/services/tecar-shockwave  
+**Greek:** Tecar & Κρουστικός Υπέρηχος  
+Advanced targeted therapy: Tecar for tissue healing; shockwave for calcification (shoulder, plantar fasciitis, trigger points).
+
+### 5. Physical Modalities
+**URL:** https://kavourphysio.com/services/physical-modalities  
+**Greek:** Φυσικά Μέσα  
+Electrotherapy, ultrasound, diathermy, phototherapy — integrated into treatment sessions.
+
+### 6. Foot Pressure Analysis
+**URL:** https://kavourphysio.com/services/foot-pressure-analysis  
+**Greek:** Πελματογράφημα  
+Biomechanical foot pressure mapping. Custom orthotic insoles when clinically indicated.
+
+---
+
+## Clinical approach (four stages)
+
+1. **Assess (Αξιολόγηση)** — Understand condition, pain limits, functional difficulties; clear diagnosis.
+2. **Treat (Θεραπεία)** — Hands-on care and technology to relieve pain and inflammation.
+3. **Strengthen (Ενδυνάμωση)** — Guided exercise rebuilding capacity and confident movement.
+4. **Prevent (Πρόληψη)** — Education, return to daily life (επιστροφή στην καθημερινότητα), movement habits.
+
+---
+
+## Key values & messaging
+
+- Find the **cause**, not just the symptom
+- **Movement-first** active rehabilitation
+- Evidence-based methods with modern equipment
+- Personal plans built around patient goals and daily life
+- Family practice — two generations of physiotherapists
+
+---
+
+## Booking
+
+All “Book appointment” / “Κλείστε ραντεβού” buttons link to the contact form:  
+https://kavourphysio.com/contact#contact-form
+
+---
+
+## Technical notes for crawlers
+
+- Static SvelteKit site, prerendered for GitHub Pages
+- `robots.txt`: https://kavourphysio.com/robots.txt
+- `sitemap.xml`: https://kavourphysio.com/sitemap.xml
+- `llms.txt` (this index): https://kavourphysio.com/llms.txt
+- Language toggle changes visible text client-side; HTML `lang` attribute updates dynamically (default `el`)
+
+---
+
+## Credits
+
+Site made with love by [kuzko](https://agency.kuzko.gr)

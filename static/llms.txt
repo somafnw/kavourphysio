@@ -1,0 +1,41 @@
+# Kavour Physiotherapy
+
+> Modern physiotherapy and rehabilitation lab in Patisia, Athens — EOPYY contracted, caring for the city since 1987. Bilingual site (Greek primary, English toggle).
+
+Important notes:
+- Primary language: Greek (Ελληνικά). English is available via the language toggle on every page.
+- Booking: use the “Book appointment” button site-wide, or contact directly.
+- Contracted with EOPYY (ΕΟΠΥΥ).
+- Hours: Mon–Fri 09:00–21:00, closed weekends.
+
+## Main pages
+
+- [Home](https://kavourphysio.com/): Physiotherapy & rehabilitation in Athens — assessment, treatment, exercise, prevention.
+- [About](https://kavourphysio.com/about): Family practice since 1987, purpose, story, and care principles.
+- [Approach](https://kavourphysio.com/approach): Four-stage method — assess, treat, strengthen, prevent.
+- [Contact](https://kavourphysio.com/contact): Address, phone, email, hours, map, appointment form.
+- [Services](https://kavourphysio.com/services): All six specialist services.
+
+## Services
+
+- [Physiotherapy Assessment](https://kavourphysio.com/services/physiotherapy-assessment): Methodical clinical evaluation — root cause, not just pain.
+- [Therapeutic Exercise](https://kavourphysio.com/services/therapeutic-exercise): Structured movement programmes for recovery and injury prevention.
+- [Clinical Pilates](https://kavourphysio.com/services/clinical-pilates): Supervised groups of 3–4, daily sessions.
+- [Tecar & Shockwave](https://kavourphysio.com/services/tecar-shockwave): Advanced therapy for inflammation, swelling, and calcification.
+- [Physical Modalities](https://kavourphysio.com/services/physical-modalities): Electrotherapy, ultrasound, diathermy, phototherapy.
+- [Foot Pressure Analysis](https://kavourphysio.com/services/foot-pressure-analysis): Biomechanical analysis and custom orthotic insoles when needed.
+
+## Contact & location
+
+- Address: Galatsiou 3 (3rd floor), 11141 Patisia, Athens, Greece
+- Phone: +30 210 2285955
+- Email: hello@kavourphysio.com
+- Map: https://www.google.com/maps/place/Kavour+Physio/@38.0158524,23.7334678,17z
+- Facebook: https://www.facebook.com/kavourphysio/
+- Instagram: https://www.instagram.com/kavour.physio/
+
+## Optional
+
+- [Full site guide for agents](https://kavourphysio.com/llms-full.txt): Complete business summary, services, and FAQs in one file.
+- [Sitemap](https://kavourphysio.com/sitemap.xml): All indexable URLs.
+- [Robots](https://kavourphysio.com/robots.txt): Crawler rules and sitemap reference.
