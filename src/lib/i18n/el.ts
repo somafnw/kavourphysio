@@ -2,6 +2,7 @@ export const el = {
   // Nav
   nav_home: 'Αρχική',
   nav_services: 'Υπηρεσίες',
+  nav_all_services: 'Όλες οι υπηρεσίες',
   nav_about: 'Σχετικά',
   nav_approach: 'Προσέγγιση',
   nav_contact: 'Επικοινωνία',

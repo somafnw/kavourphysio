@@ -3,6 +3,7 @@ import type { ElDict } from './el';
 export const en: { [K in keyof ElDict]: string } = {
   nav_home: 'Home',
   nav_services: 'Services',
+  nav_all_services: 'All services',
   nav_about: 'About',
   nav_approach: 'Approach',
   nav_contact: 'Contact',
