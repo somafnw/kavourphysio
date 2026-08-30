@@ -227,7 +227,7 @@ export const en: { [K in keyof ElDict]: string } = {
   services_lead:
     'A complete recovery pathway in Patisia and Galatsi — from assessment to manual therapy, acupuncture and advanced treatment.',
   faq_num: '05 — Frequently asked questions',
-  faq_h2: 'Physiotherapy in Patisia and Galatsi.',
+  faq_h2: 'Physiotherapy in\nPatisia and Galatsi.',
   services_hero_image_alt: 'Kavour physiotherapy services',
   svc_book: 'Book this service',
   svc_explore: 'Continue exploring',

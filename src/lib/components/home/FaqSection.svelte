@@ -8,51 +8,72 @@
   <div class="wrap">
     <div class="section-head reveal" use:reveal>
       <span class="section-num">{$t('faq_num')}</span>
-      <h2>{$t('faq_h2')}</h2>
+      <h2>{@html $t('faq_h2').replace('\n', '<br>')}</h2>
     </div>
-    <dl class="faq-list">
-      {#each faqs as item}
+    <div class="faq-list">
+      {#each faqs as item, i}
         <div class="faq-item reveal" use:reveal>
-          <dt>{$pick(item.q)}</dt>
-          <dd>{$pick(item.a)}</dd>
+          <span class="faq-num">{String(i + 1).padStart(2, '0')}</span>
+          <div class="faq-body">
+            <h3>{$pick(item.q)}</h3>
+            <p>{$pick(item.a)}</p>
+          </div>
         </div>
       {/each}
-    </dl>
+    </div>
   </div>
 </section>
 
 <style>
   .faq-list {
-    display: grid;
-    gap: 0;
     border-top: 1px solid var(--hairline);
   }
 
   .faq-item {
     display: grid;
-    grid-template-columns: minmax(18ch, 0.42fr) 1fr;
-    gap: 2rem 3rem;
-    padding-block: 1.6rem;
+    grid-template-columns: auto 1fr;
+    gap: 1.4rem 2rem;
+    align-items: start;
+    padding-block: 1.7rem;
     border-bottom: 1px solid var(--hairline);
   }
 
-  dt {
-    font-family: var(--display);
-    font-size: 1.35rem;
-    line-height: 1.2;
-    font-weight: 500;
+  .faq-num {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    flex: none;
   }
 
-  dd {
-    color: var(--ink-soft);
+  .faq-body {
+    min-width: 0;
     max-width: 62ch;
-    font-size: 1.02rem;
   }
 
-  @media (max-width: 720px) {
+  .faq-body h3 {
+    font-family: var(--display);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.45rem;
+    text-wrap: pretty;
+  }
+
+  .faq-body p {
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 560px) {
     .faq-item {
-      grid-template-columns: 1fr;
-      gap: 0.55rem;
+      gap: 1rem 1.1rem;
       padding-block: 1.35rem;
     }
   }
