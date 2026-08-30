@@ -18,6 +18,7 @@
         <div class="footer-eopyy">
           <img src="/assets/eopyy.png" alt="ΕΟΠΥΥ" width="170" height="56" />
           <span class="badge-eopyy"><span class="dot"></span> {$t('footer_eopyy')}</span>
+          <p class="footer-insurance">{$t('footer_insurance_private')}</p>
         </div>
       </div>
 
@@ -98,6 +99,16 @@
     height: 56px;
     width: auto;
     filter: brightness(1.05);
+  }
+
+  .footer-insurance {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    line-height: 1.45;
+    color: var(--sage);
+    max-width: 28ch;
   }
 
   .credit {

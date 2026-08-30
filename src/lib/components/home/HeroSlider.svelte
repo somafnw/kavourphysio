@@ -49,7 +49,7 @@
 
 <div class="hero-slider" aria-roledescription="carousel" aria-label={$t('hero_carousel_aria')}>
   <div class="hero-slides">
-    {#each heroSlides as src, i}
+    {#each heroSlides as slide, i}
       <div
         class="hero-slide"
         class:is-active={i === idx}
@@ -57,7 +57,10 @@
         aria-roledescription="slide"
         aria-label="{i + 1} {$t('slide_of')} {heroSlides.length}"
       >
-        <img {src} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+        <picture>
+          <source media="(max-width: 720px)" srcset={slide.mobile} />
+          <img src={slide.desktop} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+        </picture>
       </div>
     {/each}
   </div>
@@ -106,6 +109,7 @@
 </div>
 
 <style>
+  .hero-slide picture,
   .hero-slide img {
     width: 100%;
     height: 100%;

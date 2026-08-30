@@ -1,0 +1,16 @@
+node_modules
+.svelte-kit
+build
+dist
+.vite
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
+.vercel
+.output
+
+AGENTS.md

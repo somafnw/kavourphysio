@@ -37,11 +37,11 @@
     },
     {
       year: { el: 'Σήμερα', en: 'Today' },
-      sub: { el: 'Πού βρισκόμαστε', en: 'Where we are' },
-      title: { el: 'Η κίνηση, πρώτα', en: 'Movement, first' },
+      sub: { el: 'Η οικογένεια', en: 'The family' },
+      title: { el: 'Μαζί', en: 'Together' },
       text: {
-        el: 'Ένας σύγχρονος, φιλόξενος χώρος που συνδυάζει χειροπρακτική φροντίδα, τεχνολογία και ενεργή αποκατάσταση.',
-        en: 'A contemporary, welcoming space combining hands-on care, modern technology and active rehabilitation — built around getting you moving again, for good.'
+        el: 'Ο Δημήτρης και η αδελφή του, η Ήρια Καβούρ, συνεχίζουν μαζί την οικογενειακή πρακτική στα Πατήσια. Χειροπρακτική φροντίδα, σύγχρονη τεχνολογία και ενεργή αποκατάσταση.',
+        en: 'Dimitris and his sister, Iria Kavour, continue the family practice together in Patisia. They work side by side — hands-on care, modern technology and active rehabilitation.'
       }
     }
   ];

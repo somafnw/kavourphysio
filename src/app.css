@@ -518,6 +518,19 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spac
 .svc-figure .glyph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(244,241,233,.9)}
 .svc-figure .glyph svg{width:38%;height:38%;opacity:.9}
 .svc-figure .image-slot-mount{position:absolute;inset:0}
+.svc-hero-visual--placeholder .svc-figure{
+  background:
+    radial-gradient(ellipse at 70% 18%, rgba(217,139,95,.18), transparent 46%),
+    linear-gradient(165deg, var(--evergreen) 0%, var(--evergreen-2) 100%);
+}
+.svc-placeholder-num{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--display);
+  font-size:clamp(5.5rem,10vw,8.5rem);
+  font-variation-settings:'opsz' 144,'wght' 380;
+  line-height:1;color:rgba(244,241,233,.14);
+  pointer-events:none;user-select:none;
+}
 .hero-badge{
   position:absolute;z-index:5;background:var(--bone);border-radius:14px;
   padding:.7rem .95rem;box-shadow:0 18px 40px -20px rgba(22,20,15,.55);
@@ -568,6 +581,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spac
   .svc-hero-visual{order:2;max-width:520px;width:100%}
   .svc-hero-visual .hero-badge.b1{left:1rem}
   .svc-hero-visual .hero-badge.b2{right:1rem}
+  .svc-hero-visual--placeholder{display:none}
   .svc-block .wrap{grid-template-columns:1fr;gap:1.5rem}
   .svc-block .b-head{position:static}
 }

@@ -4,6 +4,7 @@
   import HeroSecondary from '$lib/components/ui/HeroSecondary.svelte';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
   import { breadcrumbSchema } from '$lib/seo/schema';
+  import { lang } from '$lib/stores/lang';
   import { t, pick } from '$lib/i18n';
 
   const methods = [
@@ -11,21 +12,21 @@
       kicker: { el: 'Κατανόηση του προβλήματος', en: 'Understand the problem' },
       title: { el: 'Αξιολόγηση', en: 'Assess' },
       lead: { el: 'Ακούμε, εξετάζουμε και εντοπίζουμε τι σας κρατά πίσω.', en: "We listen, examine and identify exactly what's holding you back." },
-      detail: { el: 'Η πρώτη συνεδρία είναι χωρίς βιασύνη — ιστορικό, κλινικές δοκιμές και κίνηση.', en: 'The first session is unhurried. We take your history, run clinical tests and screen how you move.' },
+      detail: { el: 'Η αξιολόγηση διαρκεί 15–20 λεπτά — ιστορικό, κλινικές δοκιμές και κίνηση.', en: 'Assessment is 15–20 minutes: history, clinical tests and a movement screen.' },
       chips: { el: ['Ιστορικό & στόχοι', 'Κίνηση', 'Σαφής διάγνωση'], en: ['History & goals', 'Movement screen', 'Clear diagnosis'] }
     },
     {
       kicker: { el: 'Ηρεμία', en: 'Calm it down' },
       title: { el: 'Θεραπεία', en: 'Treat' },
       lead: { el: 'Χειροπρακτική φροντίδα και τεχνολογία για πόνο και φλεγμονή.', en: 'Hands-on care and technology to relieve pain and reduce inflammation.' },
-      detail: { el: 'Χειροπρακτική φροντίδα με Tecar, κρουστικό και φυσικά μέσα — δημιουργώντας χώρο για αποκατάσταση.', en: 'Manual therapy paired with Tecar, shockwave and physical modalities — easing pain to create space for rebuilding.' },
-      chips: { el: ['Χειροπρακτική', 'Tecar & κρουστικό', 'Φυσικά μέσα'], en: ['Manual therapy', 'Tecar & shockwave', 'Physical modalities'] }
+      detail: { el: 'Χειροπρακτική φροντίδα, βιοϊατρικός βελονισμός, Tecar, Cryo T-Shock, μαγνητικά κύματα και φυσικά μέσα — δημιουργώντας χώρο για αποκατάσταση.', en: 'Manual therapy, biomedical acupuncture, Tecar, Cryo T-Shock, magnetic waves and physical modalities — easing pain to create space for rebuilding.' },
+      chips: { el: ['Χειροπρακτική', 'Βελονισμός & Tecar', 'Cryo T-Shock'], en: ['Manual therapy', 'Acupuncture & Tecar', 'Cryo T-Shock'] }
     },
     {
       kicker: { el: 'Αναδόμηση', en: 'Build it back' },
       title: { el: 'Ενδυνάμωση', en: 'Strengthen' },
       lead: { el: 'Καθοδηγούμενη άσκηση που αποκαθιστά ικανότητα και σίγουρη κίνηση.', en: 'Guided exercise that rebuilds capacity and restores confident movement.' },
-      detail: { el: 'Προοδευτική άσκηση — ατομικά ή σε ομάδες Pilates 3–4 ατόμων.', en: 'Progressive exercise — one-to-one or in small clinical Pilates groups of three to four.' },
+      detail: { el: 'Προοδευτική άσκηση — ατομικά ή Clinical Pilates 1 ώρα, ομάδες 1–2, δύο φορές την εβδομάδα.', en: 'Progressive exercise — one-to-one or Clinical Pilates (1 hour, groups of 1–2, twice a week).' },
       chips: { el: ['Θεραπευτική άσκηση', 'Clinical Pilates', 'Πρόγραμμα σπιτιού'], en: ['Therapeutic exercise', 'Clinical Pilates', 'Home programme'] }
     },
     {
@@ -110,7 +111,7 @@
             <p class="m-lead">{$pick(m.lead)}</p>
             <p class="m-detail">{$pick(m.detail)}</p>
             <div class="m-meta">
-              {#each $pick(m.chips) as chip}
+              {#each m.chips[$lang] as chip}
                 <span class="chip">{chip}</span>
               {/each}
             </div>

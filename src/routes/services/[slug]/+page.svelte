@@ -1,6 +1,6 @@
 <script lang="ts">
   import { reveal } from '$lib/actions/reveal';
-  import { getOtherServices } from '$lib/data/services';
+  import { getOtherServices, serviceCountLabel } from '$lib/data/services';
   import ServiceRow from '$lib/components/services/ServiceRow.svelte';
   import CtaBand from '$lib/components/ui/CtaBand.svelte';
   import HeroSecondary from '$lib/components/ui/HeroSecondary.svelte';
@@ -16,28 +16,28 @@
   const others = $derived(getOtherServices(service.slug));
 
   const serviceJsonLd = $derived.by(() => {
-    const schemas = [
+    const schemas: Record<string, unknown>[] = [
       breadcrumbSchema([
         { name: $t('home'), path: '/' },
         { name: $t('services'), path: '/services' },
-        { name: $pick(service.title), path: `/services/${service.slug}` }
+        { name: service.title[$lang], path: `/services/${service.slug}` }
       ])
     ];
-    const svc = serviceSchema(service.slug);
+    const svc = serviceSchema(service.slug, $lang);
     if (svc) schemas.push(svc);
     return schemas;
   });
 </script>
 
 <SeoHead
-  title="{$pick(service.title)} — {$t('site_name')}"
-  description={$pick(service.intro)}
+  title={service.seoTitle[$lang]}
+  description={service.seoDesc[$lang]}
   path="/services/{service.slug}"
   image={service.image ? absoluteUrl(service.image) : undefined}
   jsonLd={serviceJsonLd}
 />
 
-<section class="svc-hero" class:svc-hero--copy-only={!service.image}>
+<section class="svc-hero">
   <div class="wrap">
     <div class="svc-hero-copy">
       <nav class="breadcrumb reveal" use:reveal aria-label={$t('breadcrumb_aria')}>
@@ -58,15 +58,26 @@
         <span class="svc-format"><span class="dot"></span> {$pick(service.format)}</span>
       </div>
     </div>
-    {#if service.image}
-      <div class="svc-hero-visual reveal" use:reveal>
-        <div class="svc-figure">
-          <img src={service.image} alt={$pick(service.title)} loading="lazy" />
-        </div>
-        <div class="hero-badge b1"><span class="k">{$t('service')}</span><span class="v">{service.num} / 06</span></div>
-        <div class="hero-badge b2"><span class="k">{$t('format')}</span><span class="v" style="font-size:1.05rem">{$pick(service.format).split('·')[0]}</span></div>
+    <div
+      class="svc-hero-visual reveal"
+      class:svc-hero-visual--placeholder={!service.image}
+      use:reveal
+    >
+      <div class="svc-figure">
+        {#if service.image}
+          <img src={service.image} alt={service.title[$lang]} loading="lazy" />
+        {:else}
+          <svg class="line-art" viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="300" cy="90" r="70" stroke="#D98B5F" stroke-width="1.1" opacity=".45" />
+            <circle cx="80" cy="420" r="110" stroke="#CDD3BE" stroke-width="1.1" opacity=".28" />
+            <path d="M-10 180 C 90 140, 210 220, 420 160" stroke="#CDD3BE" stroke-width="1.1" stroke-dasharray="2 8" opacity=".35" />
+          </svg>
+          <span class="svc-placeholder-num" aria-hidden="true">{service.num}</span>
+        {/if}
       </div>
-    {/if}
+      <div class="hero-badge b1"><span class="k">{$t('service')}</span><span class="v">{service.num} / {serviceCountLabel}</span></div>
+      <div class="hero-badge b2"><span class="k">{$t('format')}</span><span class="v" style="font-size:1.05rem">{service.format[$lang].split('·')[0]}</span></div>
+    </div>
   </div>
 </section>
 
@@ -77,7 +88,7 @@
       <h2>{$t('svc_how_h2')}</h2>
     </div>
     <div class="b-body reveal" use:reveal>
-      {#each $pick(service.how) as paragraph}
+      {#each service.how[$lang] as paragraph}
         <p>{paragraph}</p>
       {/each}
     </div>
@@ -92,7 +103,7 @@
     </div>
     <div class="b-body reveal" use:reveal>
       <div class="helps-grid">
-        {#each $pick(service.helps) as tag}
+        {#each service.helps[$lang] as tag}
           <span class="tag">{tag}</span>
         {/each}
       </div>
@@ -108,7 +119,7 @@
     </div>
     <div class="b-body reveal" use:reveal>
       <div class="expect-list">
-        {#each $pick(service.expect) as step, i}
+        {#each service.expect[$lang] as step, i}
           <div class="expect-row">
             <span class="e-num">{String(i + 1).padStart(2, '0')}</span>
             <span class="e-text"><strong>{step.title}</strong><p>{step.text}</p></span>

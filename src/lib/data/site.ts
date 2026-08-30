@@ -13,7 +13,7 @@ export const site = {
     },
     map: {
       el: 'Γαλατσίου 3, 11141 Πατήσια, Αθήνα',
-      en: 'Galatsiou 3, 11141 Patisia, Athens'
+      en: 'Galatsiou 3, 11141 Patisia, Athens — next to Galatsi'
     }
   },
   /** Map — paste the Google Maps place URL; pin coords from !3d…!4d… in the link */
@@ -30,7 +30,7 @@ export const site = {
   },
   since: 1987,
   labSize: '240m²',
-  creditUrl: 'https://agency.kuzko.gr',
+  creditUrl: 'https://kuzko.gr',
   /** Optional hero image for /services — set e.g. '/assets/services/hero.jpg' or leave empty */
   servicesHeroImage: '',
   /** All “Book appointment” buttons — change this URL only here */
@@ -38,11 +38,32 @@ export const site = {
   social: {
     facebook: 'https://www.facebook.com/kavourphysio/',
     instagram: 'https://www.instagram.com/kavour.physio/'
+  },
+  insurance: {
+    eopyy: { el: 'Συμβεβλημένοι με ΕΟΠΥΥ', en: 'EOPYY contracted' },
+    private: {
+      el: 'Συνεργασία με όλες τις ιδιωτικές ασφάλειες',
+      en: 'We work with all private insurance providers'
+    },
+    full: {
+      el: 'Συμβεβλημένοι με ΕΟΠΥΥ · Συνεργασία με όλες τις ιδιωτικές ασφάλειες',
+      en: 'EOPYY contracted · We work with all private insurance providers'
+    }
+  },
+  areas: {
+    el: ['Πατήσια', 'Γαλάτσι'],
+    en: ['Patisia', 'Galatsi']
   }
 } as const;
 
-export const heroSlides = [
-  '/assets/slider1.jpeg',
-  '/assets/slider2.jpeg',
-  '/assets/slider3.jpeg'
-] as const;
+/** Home hero — two crops per slide. Sizes and naming: see README.md */
+export type HeroSlide = {
+  desktop: string;
+  mobile: string;
+};
+
+export const heroSlides: HeroSlide[] = [
+  { desktop: '/assets/slider1.jpeg', mobile: '/assets/slider1.jpeg' },
+  { desktop: '/assets/slider2.jpeg', mobile: '/assets/slider2.jpeg' },
+  { desktop: '/assets/slider3.jpeg', mobile: '/assets/slider3.jpeg' }
+];

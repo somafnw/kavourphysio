@@ -1,16 +1,24 @@
 <script lang="ts">
   import { reveal, revealStep, countUp } from '$lib/actions/reveal';
-  import { services } from '$lib/data/services';
+  import { serviceCount, services } from '$lib/data/services';
   import HeroSlider from '$lib/components/home/HeroSlider.svelte';
   import TestimonialsSection from '$lib/components/home/TestimonialsSection.svelte';
   import ServiceRow from '$lib/components/services/ServiceRow.svelte';
   import CtaBand from '$lib/components/ui/CtaBand.svelte';
+  import FaqSection from '$lib/components/home/FaqSection.svelte';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
   import { site } from '$lib/data/site';
+  import { faqSchema } from '$lib/seo/schema';
+  import { lang } from '$lib/stores/lang';
   import { t } from '$lib/i18n';
 </script>
 
-<SeoHead title={$t('home_meta_title')} description={$t('home_meta_desc')} path="/" />
+<SeoHead
+  title={$t('home_meta_title')}
+  description={$t('home_meta_desc')}
+  path="/"
+  jsonLd={faqSchema($lang)}
+/>
 
 <section class="hero" id="hero">
   <HeroSlider />
@@ -46,8 +54,8 @@
 
 <div class="marquee" aria-label={$t('marquee_aria')}>
   <div class="marquee-track">
-    <span>{$t('marquee_1')}</span><span>{$t('marquee_2')}</span><span>{$t('marquee_3')}</span><span>{$t('marquee_4')}</span><span>{$t('marquee_5')}</span>
-    <span aria-hidden="true">{$t('marquee_1')}</span><span aria-hidden="true">{$t('marquee_2')}</span><span aria-hidden="true">{$t('marquee_3')}</span><span aria-hidden="true">{$t('marquee_4')}</span><span aria-hidden="true">{$t('marquee_5')}</span>
+    <span>{$t('marquee_1')}</span><span>{$t('marquee_2')}</span><span>{$t('marquee_3')}</span><span>{$t('marquee_4')}</span><span>{$t('marquee_5')}</span><span>{$t('marquee_6')}</span><span>{$t('marquee_7')}</span>
+    <span aria-hidden="true">{$t('marquee_1')}</span><span aria-hidden="true">{$t('marquee_2')}</span><span aria-hidden="true">{$t('marquee_3')}</span><span aria-hidden="true">{$t('marquee_4')}</span><span aria-hidden="true">{$t('marquee_5')}</span><span aria-hidden="true">{$t('marquee_6')}</span><span aria-hidden="true">{$t('marquee_7')}</span>
   </div>
 </div>
 
@@ -156,7 +164,7 @@
         <div class="label">{$t('stat_space')}</div>
       </div>
       <div class="stat reveal" use:reveal>
-        <div class="num" data-count="6" use:countUp><span class="val">0</span></div>
+        <div class="num" data-count={serviceCount} use:countUp><span class="val">0</span></div>
         <div class="label">{$t('stat_services')}</div>
       </div>
     </div>
@@ -164,5 +172,7 @@
 </section>
 
 <TestimonialsSection />
+
+<FaqSection />
 
 <CtaBand ghost="move" title={$t('cta_h2')} text={$t('cta_p')} />
